@@ -30,8 +30,7 @@
     for (const [key, value] of data) data.set(key, value.trim());
     const [year, month, day] = date.value.split("-");
     data.set("Date", day + "." + month + "." + year);
-    data.set("_subject", "LookSeeGo – Demande de concert du " + data.get("Date") + " – " + data.get("Lieu").slice(0, 80));
-    data.set("_url", location.origin + location.pathname);
+    data.set("subject", "LookSeeGo – Demande de concert du " + data.get("Date") + " – " + data.get("Lieu").slice(0, 80));
     failure.hidden = true;
     fields.disabled = true;
     button.textContent = "Envoi en cours…";
@@ -45,6 +44,14 @@
       success.hidden = false;
       success.focus();
     } catch (err) {
+      const message = document.getElementById("motif-echec");
+      if (err.status === 429) {
+        message.textContent = "Trop de demandes en peu de temps. Réessaie dans quelques minutes.";
+      } else if (err.status === 422 || err.status === 400) {
+        message.textContent = "Vérifie les informations saisies, en particulier ton adresse e-mail.";
+      } else {
+        message.textContent = "On n’a pas pu confirmer l’envoi.";
+      }
       failure.hidden = false;
       failure.focus();
     } finally {
@@ -63,9 +70,7 @@
 
   async function send(data, signal) {
     // Le formulaire HTML reste utilisable sans JavaScript via l’adresse POST classique.
-    const endpoint = new URL(form.action);
-    endpoint.pathname = "/ajax" + endpoint.pathname;
-    const response = await fetch(endpoint, {
+    const response = await fetch(form.action, {
       method: "POST",
       headers: { Accept: "application/json" },
       body: data,
@@ -73,11 +78,12 @@
       credentials: "omit",
       referrerPolicy: "origin"
     });
-    if (!response.ok) throw new Error("Requête refusée");
-    const result = await response.json();
-    if ((result.success !== true && result.success !== "true") ||
-        /activat|confirm your email/i.test(result.message || "")) {
-      throw new Error("Envoi non confirmé");
+    if (!response.ok) {
+      const error = new Error("Envoi refusé");
+      error.status = response.status;
+      throw error;
     }
+    const result = await response.json();
+    if (result.ok !== true || result.errors?.length) throw new Error("Envoi non confirmé");
   }
 })();

@@ -141,10 +141,9 @@
         <h2 id="titre-demande">Une date à nous proposer&nbsp;?</h2>
         <p>Dis-nous où et quand tu aimerais nous faire jouer. On te répondra par e-mail pour les disponibilités et le tarif.</p>
       </div>
-      <form id="demande" aria-labelledby="titre-demande" method="post" action="https://formsubmit.co/info@lookseego.com">
-        <input type="hidden" name="_subject" value="LookSeeGo – Demande de concert">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+      <form id="demande" aria-labelledby="titre-demande" method="post" action="https://formspree.io/f/mwlbbyog">
+        <input type="hidden" name="subject" value="LookSeeGo – Demande de concert">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
         <fieldset>
           <legend class="sr-only">Coordonnées et détails de la manifestation</legend>
           <div class="fields">
@@ -158,14 +157,14 @@
             <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" maxlength="180" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
             <div class="field full"><label for="f-msg">Ton message</label><textarea id="f-msg" name="Message" maxlength="4000" placeholder="Raconte-nous tout&nbsp;: public attendu, durée, ambiance, questions…"></textarea></div>
           </div>
-          <p class="form-info"><span aria-hidden="true">*</span> Champs obligatoires. Pour répondre à ta demande, LookSeeGo reçoit ces informations à info@lookseego.com via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a>, qui conserve les envois pendant 30 jours.</p>
+          <p class="form-info"><span aria-hidden="true">*</span> Champs obligatoires. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a> enregistre ta demande et la transmet à LookSeeGo pour qu’on puisse te répondre. Tu peux aussi nous écrire directement à <a href="mailto:info@lookseego.com">info@lookseego.com</a>.</p>
           <div class="form-foot">
             <button class="btn btn-main" type="submit">Envoyer ma demande</button>
             <span id="etat-envoi" role="status" class="sr-only"></span>
           </div>
         </fieldset>
         <div id="echec-envoi" role="alert" class="reponse erreur" tabindex="-1" hidden>
-          <b>On n’a pas pu confirmer l’envoi.</b>
+          <b id="motif-echec">On n’a pas pu confirmer l’envoi.</b>
           Tes informations sont toujours dans le formulaire. En cas de doute, écris-nous à <a href="mailto:info@lookseego.com">info@lookseego.com</a>.
         </div>
       </form>
@@ -194,7 +193,7 @@
   </div>
 </footer>
 
-<script src="../assets/reservation.js" defer></script>
+<script src="../assets/reservation.js?v=formspree1" defer></script>
 <script src="../assets/accent.js" defer></script>
 </body>
 </html>

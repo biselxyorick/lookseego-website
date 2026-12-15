@@ -36,10 +36,12 @@ Modifier uniquement [site/festivals/index.html](site/festivals/index.html) pour 
 
 Les boutons de réservation de l’accueil et de l’Espace pro mènent au [formulaire](https://biselxyorick.github.io/lookseego-website/site/contact/#reservation). Toutes les demandes du site vont à `info@lookseego.com`. Les adresses de contact direct et la demande de rider restent des liens e-mail.
 
-- [Le formulaire](site/contact/index.html) définit le destinataire dans son attribut `action`. [Le script d’envoi](site/assets/reservation.js) utilise cette adresse pour transmettre les données à FormSubmit. Le champ `email` permet de répondre à l’organisateur. Sans JavaScript, le navigateur envoie le formulaire directement à FormSubmit.
-- À la première utilisation et après un changement de destinataire, envoyer une demande identifiée comme test et valider le lien reçu à `info@lookseego.com`. Vérifier les courriers indésirables, la réception du message et l’adresse de réponse. Refaire ce contrôle en cas de changement de domaine.
-- Un succès à l’écran signifie que le service a accepté la demande. La réservation doit encore être confirmée par le groupe. En cas d’échec, les champs restent remplis et l’adresse de contact est affichée.
-- [FormSubmit](https://formsubmit.co/help) indique conserver les envois pendant 30 jours. Ne jamais déposer de demandes réelles ni de liens d’activation dans le dépôt public.
+- Dans [Workflow](https://formspree.io/forms/mwlbbyog/workflow), ouvrir **Actions → Email** et contrôler le destinataire dans **Send to**. L’adresse `info@lookseego.com` doit être vérifiée dans **Account → Linked Emails** pour être sélectionnable. Consulter [Submissions](https://formspree.io/forms/mwlbbyog/submissions) pour retrouver les demandes.
+- Copier l’URL publique fournie dans **Integration** dans l’attribut `action` du [formulaire](site/contact/index.html). [Le script d’envoi](site/assets/reservation.js) utilise la même URL que l’envoi HTML sans JavaScript. Le champ `email` sert à répondre à l’organisateur et le champ `_gotcha` aide à repérer les robots.
+- Après un changement de formulaire ou de domaine, envoyer une demande marquée TEST. Vérifier sa présence dans le tableau de bord, sa réception par e-mail et l’adresse de réponse. En cas d’absence, contrôler les indésirables, les filtres antispam de Formspree et le quota mensuel.
+- La confirmation à l’écran indique que le service a accepté la demande. Le groupe confirme ensuite la date. Si l’envoi échoue, la saisie reste disponible dans le formulaire avec JavaScript.
+- Garder les demandes, les liens de connexion et les clés privées hors du dépôt public. [Politique de confidentialité de Formspree](https://formspree.io/legal/privacy-policy/).
+
 
 ## Autres contenus
 
@@ -50,7 +52,7 @@ Les boutons de réservation de l’accueil et de l’Espace pro mènent au [form
 | Groupe et portraits | [LookSeeQuoi](site/lookseequoi/index.html) et [Les Zikos](site/les-zikos/index.html) |
 | Photos et vidéos | [En images](site/en-images/index.html) et [assets](site/assets/) |
 | Musique et interviews | [Les Sons](site/les-sons/index.html), [pistes et formes d’onde](site/assets/sons/sons.js) et [lecteur](site/assets/player.js) |
-| Formulaire de contact | [Page de contact](site/contact/index.html) et [envoi par FormSubmit](site/assets/reservation.js) |
+| Formulaire de contact | [Page de contact](site/contact/index.html) et [envoi par Formspree](site/assets/reservation.js) |
 | Styles et couleurs | [site.css](site/assets/site.css) et [accent.js](site/assets/accent.js) |
 
 Les menus et pieds de page sont présents dans plusieurs fichiers HTML. Lors d’un changement de navigation, contrôler les versions ordinateur et mobile, y compris la page d’erreur.
