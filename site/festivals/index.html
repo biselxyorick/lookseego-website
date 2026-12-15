@@ -81,7 +81,14 @@
   background: linear-gradient(transparent 62%, var(--jaune) 62%, var(--jaune) 92%, transparent 92%);
 }
 #lsg .hero .lead { color: var(--texte); }
-#lsg .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+#lsg .actions { display: grid; grid-template-columns: auto auto; width: fit-content; max-width: 100%; gap: 12px; margin-top: 2rem; text-align: center; }
+#lsg .btn-presse { grid-column: 1 / -1; }
+#lsg .btn-presse svg { vertical-align: -.2em; margin-right: .35em; }
+#lsg .btn-presse small { font-weight: 400; white-space: nowrap; }
+@media (max-width: 580px), (min-width: 820px) and (max-width: 960px) {
+  #lsg .actions { grid-template-columns: 1fr; width: 100%; }
+  #lsg .btn-presse small { display: block; }
+}
 
 /* ---------- Sismogramme (bande noire) ---------- */
 #lsg .seismo { background: var(--noir); color: #fff; padding-top: clamp(20px, 3vw, 32px); }
@@ -261,6 +268,9 @@
         <div class="actions">
           <a class="btn btn-main" href="mailto:production@lookseego.com?subject=Demande%20de%20date%20pour%20un%20festival">Demander une date</a>
           <a class="btn btn-ghost" href="#lsg-formules">Voir les formules et tarifs</a>
+          <a class="btn btn-ghost btn-presse" href="../assets/lookseego-dossier-de-presse.pdf" download="LookSeeGo-Dossier-de-presse.pdf">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le dossier de presse <small>(PDF, 1,8&nbsp;Mo)</small>
+          </a>
         </div>
       </div>
     </div>
