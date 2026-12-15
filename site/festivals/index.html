@@ -10,7 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <script>try{var a=localStorage.getItem("lsg-accent");if(a)document.documentElement.setAttribute("data-accent",a)}catch(e){}</script>
 <link rel="stylesheet" href="../assets/site.css">
+<script>
+  // Dans Jimdo, la page parente possède déjà son propre menu.
+  if (window.parent !== window) document.documentElement.classList.add("integre");
+</script>
 <style>
+.integre .site-header, .integre .skip { display: none; }
 /* ===== LookSeeGo · landing festivals =====
    Codes repris de lookseego.com : Fira Sans, titres en capitales grasses,
    noir + jaune #FFCC00, fond blanc cassé #FCFEFC, texte #434745, boutons noirs à angles droits.
@@ -255,47 +260,45 @@
 </div>
 
 <div class="lsg" id="lsg">
-
-
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <figure class="logo">
-        <svg class="logo-svg" viewBox="0 0 251.6 279.8" role="img" aria-label="Logo LookSeeGo Streetband"><use href="../assets/logo.svg#logo"/></svg>
-      </figure>
-      <div>
-        <h1>Street band mesuré à <span class="scale">10'000 sur l'échelle du groove</span></h1>
-        <p class="lead">Dix musiciens, des cuivres, deux percussions et un sousaphone. Pour votre festival, on joue en déambulation au milieu du public ou sur scène, en acoustique ou sonorisé.</p>
-        <div class="actions">
-          <a class="btn btn-main" href="mailto:production@lookseego.com?subject=Demande%20de%20date%20pour%20un%20festival">Demander une date</a>
-          <a class="btn btn-ghost" href="#lsg-formules">Voir les formules et tarifs</a>
-          <a class="btn btn-ghost btn-presse" href="../assets/lookseego-dossier-de-presse.pdf" download="LookSeeGo-Dossier-de-presse.pdf">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le dossier de presse <small>(PDF, 1,8&nbsp;Mo)</small>
-          </a>
+  <main id="contenu" tabindex="-1">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <figure class="logo">
+          <svg class="logo-svg" viewBox="0 0 251.6 279.8" role="img" aria-label="Logo LookSeeGo Streetband"><use href="../assets/logo.svg#logo"/></svg>
+        </figure>
+        <div>
+          <h1>Street band mesuré à <span class="scale">10'000 sur l'échelle du groove</span></h1>
+          <p class="lead">Dix musiciens, des cuivres, deux percussions et un sousaphone. Pour votre festival, on joue en déambulation au milieu du public ou sur scène, en acoustique ou sonorisé.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="mailto:production@lookseego.com?subject=Demande%20de%20date%20pour%20un%20festival">Demander une date</a>
+            <a class="btn btn-ghost" href="#lsg-formules">Voir les formules et tarifs</a>
+            <a class="btn btn-ghost btn-presse" href="../assets/lookseego-dossier-de-presse.pdf" download="LookSeeGo-Dossier-de-presse.pdf">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le dossier de presse <small>(PDF, 1,8&nbsp;Mo)</small>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="seismo" id="lsg-seismo">
-    <svg viewBox="0 0 1200 240" preserveAspectRatio="none" role="img" aria-label="Sismogramme : une ligne calme qui explose en une secousse géante au passage du groupe, puis retombe lentement">
-      <g class="grid">
-        <line x1="0" y1="60" x2="1200" y2="60"/>
-        <line x1="0" y1="120" x2="1200" y2="120"/>
-        <line x1="0" y1="180" x2="1200" y2="180"/>
-      </g>
-      <path class="ghost" d=""/>
-      <path class="trace" d=""/>
-    </svg>
-    <div class="wrap">
-      <p class="readout">
-        <span>Épicentre : <b>votre festival</b></span>
-        <span>Abris : <b>inutiles</b></span>
-        <span>Répliques : <b>jusqu'à 6 sets</b></span>
-      </p>
+    <div class="seismo" id="lsg-seismo">
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="none" role="img" aria-label="Sismogramme : une ligne calme qui explose en une secousse géante au passage du groupe, puis retombe lentement">
+        <g class="grid">
+          <line x1="0" y1="60" x2="1200" y2="60"/>
+          <line x1="0" y1="120" x2="1200" y2="120"/>
+          <line x1="0" y1="180" x2="1200" y2="180"/>
+        </g>
+        <path class="ghost" d=""/>
+        <path class="trace" d=""/>
+      </svg>
+      <div class="wrap">
+        <p class="readout">
+          <span>Épicentre : <b>votre festival</b></span>
+          <span>Abris : <b>inutiles</b></span>
+          <span>Répliques : <b>jusqu'à 6 sets</b></span>
+        </p>
+      </div>
     </div>
-  </div>
 
-  <main>
     <section class="block" aria-labelledby="lsg-pitch">
       <div class="wrap pitch">
         <div>
@@ -507,5 +510,17 @@
   </div>
 </footer>
 <script src="../assets/accent.js" defer></script>
+<script>
+  // Jimdo ajuste la hauteur du cadre au chargement et après chaque changement de taille.
+  if (window.parent !== window) {
+    const envoyerHauteur = () => {
+      const hauteur = Math.ceil(document.body.getBoundingClientRect().height);
+      window.parent.postMessage({ lsgHeight: hauteur }, "*");
+    };
+    window.addEventListener("load", envoyerHauteur);
+    window.addEventListener("resize", envoyerHauteur);
+    if (window.ResizeObserver) new ResizeObserver(envoyerHauteur).observe(document.body);
+  }
+</script>
 </body>
 </html>
