@@ -47,16 +47,21 @@
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
 .field label { display: block; font-weight: 700; color: var(--noir); margin-bottom: 6px; font-size: .9688rem; }
 .field label .req { color: var(--noir); background: var(--jaune); padding: 0 4px; margin-left: 4px; font-size: .8125rem; }
-.field input, .field textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--noir); background: #fff; border: 2px solid var(--noir); border-radius: 0; padding: 12px 14px; }
+.field input, .field textarea { width: 100%; min-width: 0; font: inherit; font-size: 1.0625rem; color: var(--noir); background: #fff; border: 2px solid var(--noir); border-radius: 0; padding: 12px 14px; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus, .field textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--jaune); }
-.field input:user-invalid { border-color: #B3261E; }
-.form-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.form-foot button { cursor: pointer; font-family: inherit; }
-.form-foot p { color: var(--gris); font-size: .9375rem; max-width: 34ch; }
-.sent { margin-top: 24px; background: var(--jaune); color: var(--noir); padding: 20px 22px; }
-.sent b { display: block; font-size: 1.125rem; margin-bottom: 6px; }
-.sent .btn { margin-top: 12px; padding: 10px 18px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+.field input:user-invalid, .field textarea:user-invalid { border-color: #B3261E; }
+#demande fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+#reservation, .field { min-width: 0; }
+#reservation button { font-family: inherit; cursor: pointer; }
+#reservation button:disabled { cursor: wait; opacity: .75; }
+.form-info { overflow-wrap: anywhere; margin: 18px 0; font-size: .9375rem; }
+.form-info a, .reponse a { color: var(--noir); text-underline-offset: .15em; }
+.reponse { padding: 20px 22px; background: var(--jaune); color: var(--noir); overflow-wrap: anywhere; }
+.reponse:focus { outline: 3px solid var(--noir); outline-offset: 4px; }
+.reponse h3, .reponse b { display: block; font-size: 1.25rem; margin-bottom: 6px; }
+.reponse .btn { margin-top: 16px; }
+.reponse.erreur { margin-top: 20px; background: #fff3f1; border-left: 5px solid #B3261E; }
 </style>
 </head>
 <body id="haut">
@@ -131,33 +136,44 @@
       <p class="side-note">Tu organises un festival ou une fête&nbsp;? Formules, tarifs et fiche technique t'attendent dans <a href="../festivals/">l'Espace&nbsp;pro</a>.</p>
     </div>
 
-    <div>
+    <div id="reservation" tabindex="-1">
       <div class="form-head">
-        <h2>Une date à nous proposer&nbsp;?</h2>
-        <p>Remplis ces quelques lignes&nbsp;: ta messagerie s'ouvre avec ta demande toute prête. Tu n'as plus qu'à l'envoyer.</p>
+        <h2 id="titre-demande">Une date à nous proposer&nbsp;?</h2>
+        <p>Dis-nous où et quand tu aimerais nous faire jouer. On te répondra par e-mail pour les disponibilités et le tarif.</p>
       </div>
-      <form id="demande" novalidate>
-        <div class="fields">
-          <div class="field"><label for="f-nom">Nom<span class="req" aria-hidden="true">*</span></label><input id="f-nom" name="Nom" autocomplete="family-name" required></div>
-          <div class="field"><label for="f-prenom">Prénom<span class="req" aria-hidden="true">*</span></label><input id="f-prenom" name="Prénom" autocomplete="given-name" required></div>
-          <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-mail">E-mail<span class="req" aria-hidden="true">*</span></label><input id="f-mail" name="E-mail" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-date">Date<span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Date" type="date" required></div>
-          <div class="field"><label for="f-heures">Horaires prévus</label><input id="f-heures" name="Horaires prévus" placeholder="Ex. 18h–20h, 2 passages"></div>
-          <div class="field full"><label for="f-lieu">Lieu de la manifestation<span class="req" aria-hidden="true">*</span></label><input id="f-lieu" name="Lieu" placeholder="Ville, salle, festival…" required></div>
-          <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
-          <div class="field full"><label for="f-msg">Ton message</label><textarea id="f-msg" name="Message" placeholder="Raconte-nous tout&nbsp;: public attendu, durée, ambiance, questions…"></textarea></div>
-        </div>
-        <div class="form-foot">
-          <button class="btn btn-main" type="submit">Préparer ma demande</button>
-          <p><span aria-hidden="true">*</span> Champs obligatoires. Rien n'est enregistré sur ce site&nbsp;: tout passe par ta messagerie.</p>
-        </div>
-        <div class="sent" id="envoye" hidden tabindex="-1">
-          <b>Ta messagerie devrait s'ouvrir.</b>
-          Il ne te reste qu'à cliquer sur Envoyer. Rien ne s'est ouvert&nbsp;? Copie la demande et colle-la dans un e-mail à info@lookseego.com.
-          <br><button class="btn btn-main" type="button" id="copier">Copier la demande</button>
+      <form id="demande" aria-labelledby="titre-demande" method="post" action="https://formsubmit.co/info@lookseego.com">
+        <input type="hidden" name="_subject" value="LookSeeGo – Demande de concert">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <fieldset>
+          <legend class="sr-only">Coordonnées et détails de la manifestation</legend>
+          <div class="fields">
+            <div class="field"><label for="f-nom">Nom<span class="req" aria-hidden="true">*</span></label><input id="f-nom" maxlength="100" name="Nom" autocomplete="family-name" required></div>
+            <div class="field"><label for="f-prenom">Prénom<span class="req" aria-hidden="true">*</span></label><input id="f-prenom" maxlength="100" name="Prénom" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" maxlength="40" name="Téléphone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="f-mail">E-mail<span class="req" aria-hidden="true">*</span></label><input id="f-mail" maxlength="254" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-date">Date<span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Date" type="date" required></div>
+            <div class="field"><label for="f-heures">Horaires prévus</label><input id="f-heures" maxlength="150" name="Horaires prévus" placeholder="Ex. 18h–20h, 2 passages"></div>
+            <div class="field full"><label for="f-lieu">Lieu de la manifestation<span class="req" aria-hidden="true">*</span></label><input id="f-lieu" maxlength="200" name="Lieu" placeholder="Ville, salle, festival…" required></div>
+            <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" maxlength="180" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
+            <div class="field full"><label for="f-msg">Ton message</label><textarea id="f-msg" name="Message" maxlength="4000" placeholder="Raconte-nous tout&nbsp;: public attendu, durée, ambiance, questions…"></textarea></div>
+          </div>
+          <p class="form-info"><span aria-hidden="true">*</span> Champs obligatoires. Pour répondre à ta demande, LookSeeGo reçoit ces informations à info@lookseego.com via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a>, qui conserve les envois pendant 30 jours.</p>
+          <div class="form-foot">
+            <button class="btn btn-main" type="submit">Envoyer ma demande</button>
+            <span id="etat-envoi" role="status" class="sr-only"></span>
+          </div>
+        </fieldset>
+        <div id="echec-envoi" role="alert" class="reponse erreur" tabindex="-1" hidden>
+          <b>On n’a pas pu confirmer l’envoi.</b>
+          Tes informations sont toujours dans le formulaire. En cas de doute, écris-nous à <a href="mailto:info@lookseego.com">info@lookseego.com</a>.
         </div>
       </form>
+      <div id="envoi-confirme" class="reponse" tabindex="-1" hidden>
+        <h3>Merci pour ta demande&nbsp;!</h3>
+        <p>Ta demande a été transmise. La date sera réservée une fois que nous te l’aurons confirmée.</p>
+        <button class="btn btn-ghost" type="button" id="nouvelle-demande">Proposer une autre date</button>
+      </div>
       <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
     </div>
   </section>
@@ -178,36 +194,7 @@
   </div>
 </footer>
 
-<script>
-/* Le formulaire prépare un e-mail : pas de serveur, rien n'est stocké */
-(function () {
-  var f = document.getElementById("demande"), box = document.getElementById("envoye"), texte = "";
-  function frDate(iso) { var p = iso.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso; }
-  f.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-    var v = function (id) { return document.getElementById(id).value.trim(); };
-    var lignes = [
-      "Nom : " + v("f-prenom") + " " + v("f-nom"),
-      "Téléphone : " + (v("f-tel") || "-"),
-      "E-mail : " + v("f-mail"),
-      "Date : " + frDate(v("f-date")),
-      "Horaires prévus : " + (v("f-heures") || "-"),
-      "Lieu : " + v("f-lieu"),
-      "Type de prestation : " + (v("f-type") || "-")
-    ];
-    if (v("f-msg")) lignes.push("", v("f-msg"));
-    texte = "Salut la LookSeeTeam,\n\nVoici ma demande de date\u00a0:\n\n" + lignes.join("\n") + "\n\nÀ bientôt\u00a0!\n" + v("f-prenom") + "\n";
-    var sujet = "Demande de date – " + frDate(v("f-date")) + " – " + v("f-lieu");
-    window.location.href = "mailto:info@lookseego.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(texte);
-    box.hidden = false; box.focus();
-  });
-  document.getElementById("copier").addEventListener("click", function () {
-    var b = this;
-    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { b.textContent = "Copié\u00a0!"; });
-  });
-})();
-</script>
+<script src="../assets/reservation.js" defer></script>
 <script src="../assets/accent.js" defer></script>
 </body>
 </html>

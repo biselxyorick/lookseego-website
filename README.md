@@ -32,6 +32,15 @@ Modifier uniquement [site/festivals/index.html](site/festivals/index.html) pour 
 - **Logos** — Les fichiers individuels et l’archive ZIP se trouvent dans [logo-kit](site/assets/logo-kit/). Mettre à jour les deux ensemble.
 - **Rider technique** — Le document complet reste disponible sur demande par e-mail. Le site affiche un résumé.
 
+## Recevoir une demande de concert
+
+Les boutons de réservation de l’accueil et de l’Espace pro mènent au [formulaire](https://biselxyorick.github.io/lookseego-website/site/contact/#reservation). Toutes les demandes du site vont à `info@lookseego.com`. Les adresses de contact direct et la demande de rider restent des liens e-mail.
+
+- [Le formulaire](site/contact/index.html) définit le destinataire dans son attribut `action`. [Le script d’envoi](site/assets/reservation.js) utilise cette adresse pour transmettre les données à FormSubmit. Le champ `email` permet de répondre à l’organisateur. Sans JavaScript, le navigateur envoie le formulaire directement à FormSubmit.
+- À la première utilisation et après un changement de destinataire, envoyer une demande identifiée comme test et valider le lien reçu à `info@lookseego.com`. Vérifier les courriers indésirables, la réception du message et l’adresse de réponse. Refaire ce contrôle en cas de changement de domaine.
+- Un succès à l’écran signifie que le service a accepté la demande. La réservation doit encore être confirmée par le groupe. En cas d’échec, les champs restent remplis et l’adresse de contact est affichée.
+- [FormSubmit](https://formsubmit.co/help) indique conserver les envois pendant 30 jours. Ne jamais déposer de demandes réelles ni de liens d’activation dans le dépôt public.
+
 ## Autres contenus
 
 | Élément | Fichiers à consulter |
@@ -41,7 +50,7 @@ Modifier uniquement [site/festivals/index.html](site/festivals/index.html) pour 
 | Groupe et portraits | [LookSeeQuoi](site/lookseequoi/index.html) et [Les Zikos](site/les-zikos/index.html) |
 | Photos et vidéos | [En images](site/en-images/index.html) et [assets](site/assets/) |
 | Musique et interviews | [Les Sons](site/les-sons/index.html), [pistes et formes d’onde](site/assets/sons/sons.js) et [lecteur](site/assets/player.js) |
-| Formulaire de contact | [site/contact/index.html](site/contact/index.html) prépare un e-mail à envoyer depuis la messagerie du visiteur |
+| Formulaire de contact | [Page de contact](site/contact/index.html) et [envoi par FormSubmit](site/assets/reservation.js) |
 | Styles et couleurs | [site.css](site/assets/site.css) et [accent.js](site/assets/accent.js) |
 
 Les menus et pieds de page sont présents dans plusieurs fichiers HTML. Lors d’un changement de navigation, contrôler les versions ordinateur et mobile, y compris la page d’erreur.
