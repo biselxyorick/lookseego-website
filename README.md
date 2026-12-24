@@ -1,13 +1,13 @@
 # LookSeeGo · Site du street band
 
-[Accueil](https://biselxyorick.github.io/lookseego-website/site/) · [Agenda](https://biselxyorick.github.io/lookseego-website/site/agenda/) · [Espace pro](https://biselxyorick.github.io/lookseego-website/site/festivals/)
+[Accueil](https://www.lookseego.com/) · [Agenda](https://www.lookseego.com/agenda/) · [Espace pro](https://www.lookseego.com/festivals/)
 
-Le site est écrit en HTML, CSS et JavaScript. GitHub Pages le publie depuis la branche `main`. Le site destiné au public se trouve dans `site/`. La racine du dépôt conserve l’ancienne adresse de présentation pour les festivals.
+Le site est écrit en HTML, CSS et JavaScript. GitHub Pages le publie depuis la branche `main`. La racine du dépôt sert la page d’accueil sur `www.lookseego.com`. Les pages HTML dans `site/` redirigent les anciens liens de prévisualisation vers les pages publiques.
 
 ## Annoncer un concert
 
-1. Ajouter une ligne dans [dates.txt](site/agenda/dates.txt) une fois le concert confirmé. Utiliser le même format que les autres dates. L’ordre des lignes est libre.
-2. Vérifier que le lieu figure dans [lieux.txt](site/agenda/lieux.txt). S’il manque, ajouter ses coordonnées vérifiées. Sans elles, la date apparaît dans l’agenda mais pas sur la carte.
+1. Ajouter une ligne dans [dates.txt](agenda/dates.txt) une fois le concert confirmé. Utiliser le même format que les autres dates. L’ordre des lignes est libre.
+2. Vérifier que le lieu figure dans [lieux.txt](agenda/lieux.txt). S’il manque, ajouter ses coordonnées vérifiées. Sans elles, la date apparaît dans l’agenda mais pas sur la carte.
 3. Ouvrir l’agenda et vérifier la date, le lieu et le lien. Si c’est le prochain concert, vérifier aussi le compteur de la page d’accueil.
 
 Les six champs sont séparés par des points-virgules. Conserver les séparateurs des champs vides et éviter les points-virgules dans le texte. Une ligne qui commence par `#` est ignorée.
@@ -26,18 +26,18 @@ Pour la carte, le format est `Nom ; latitude ; longitude ; variantes`. Utiliser 
 
 ## Mettre à jour l’Espace pro
 
-Modifier uniquement [site/festivals/index.html](site/festivals/index.html) pour changer les formules, tarifs, conditions et informations techniques. Le fichier [index.html](index.html) à la racine redirige vers cette page en conservant les paramètres et les ancres, notamment [le lien vers les tarifs](https://biselxyorick.github.io/lookseego-website/#lsg-formules). En intégration dans un cadre Jimdo, la page communique sa hauteur via `lsgHeight`.
+Modifier uniquement [festivals/index.html](festivals/index.html) pour changer les formules, tarifs, conditions et informations techniques. La page [index.html](index.html) à la racine redirige les anciennes ancres `#lsg` et `#lsg-*` vers cette page en conservant les paramètres, notamment [le lien vers les tarifs](https://www.lookseego.com/festivals/#lsg-formules). En intégration dans un cadre Jimdo, la page communique sa hauteur via `lsgHeight`.
 
-- **Dossier de presse** — Remplacer [le PDF](site/assets/lookseego-dossier-de-presse.pdf) au même emplacement, puis actualiser la taille indiquée sur le bouton. Tester le téléchargement et les liens du PDF en navigation privée.
-- **Logos** — Les fichiers individuels et l’archive ZIP se trouvent dans [logo-kit](site/assets/logo-kit/). Mettre à jour les deux ensemble.
+- **Dossier de presse** — Remplacer [le PDF](assets/lookseego-dossier-de-presse.pdf) au même emplacement, puis actualiser la taille indiquée sur le bouton. Tester le téléchargement et les liens du PDF en navigation privée.
+- **Logos** — Les fichiers individuels et l’archive ZIP se trouvent dans [logo-kit](assets/logo-kit/). Mettre à jour les deux ensemble.
 - **Rider technique** — Le document complet reste disponible sur demande par e-mail. Le site affiche un résumé.
 
 ## Recevoir une demande de concert
 
-Les boutons de réservation de l’accueil et de l’Espace pro mènent au [formulaire](https://biselxyorick.github.io/lookseego-website/site/contact/#reservation). Toutes les demandes du site vont à `info@lookseego.com`. Les adresses de contact direct et la demande de rider restent des liens e-mail.
+Les boutons de réservation de l’accueil et de l’Espace pro mènent au [formulaire](https://www.lookseego.com/contact/#reservation). Toutes les demandes du site vont à `info@lookseego.com`. Les adresses de contact direct et la demande de rider restent des liens e-mail.
 
 - Dans [Workflow](https://formspree.io/forms/mwlbbyog/workflow), ouvrir **Actions → Email** et contrôler le destinataire dans **Send to**. L’adresse `info@lookseego.com` doit être vérifiée dans **Account → Linked Emails** pour être sélectionnable. Consulter [Submissions](https://formspree.io/forms/mwlbbyog/submissions) pour retrouver les demandes.
-- Copier l’URL publique fournie dans **Integration** dans l’attribut `action` du [formulaire](site/contact/index.html). [Le script d’envoi](site/assets/reservation.js) utilise la même URL que l’envoi HTML sans JavaScript. Le champ `email` sert à répondre à l’organisateur et le champ `_gotcha` aide à repérer les robots.
+- Copier l’URL publique fournie dans **Integration** dans l’attribut `action` du [formulaire](contact/index.html). [Le script d’envoi](assets/reservation.js) utilise la même URL que l’envoi HTML sans JavaScript. Le champ `email` sert à répondre à l’organisateur et le champ `_gotcha` aide à repérer les robots.
 - Après un changement de formulaire ou de domaine, envoyer une demande marquée TEST. Vérifier sa présence dans le tableau de bord, sa réception par e-mail et l’adresse de réponse. En cas d’absence, contrôler les indésirables, les filtres antispam de Formspree et le quota mensuel.
 - La confirmation à l’écran indique que le service a accepté la demande. Le groupe confirme ensuite la date. Si l’envoi échoue, la saisie reste disponible dans le formulaire avec JavaScript.
 - Garder les demandes, les liens de connexion et les clés privées hors du dépôt public. [Politique de confidentialité de Formspree](https://formspree.io/legal/privacy-policy/).
@@ -47,13 +47,13 @@ Les boutons de réservation de l’accueil et de l’Espace pro mènent au [form
 
 | Élément | Fichiers à consulter |
 | --- | --- |
-| Accueil, prochaine date et statistiques | [site/index.html](site/index.html) |
-| Concerts, archives et carte | [site/agenda/index.html](site/agenda/index.html) |
-| Groupe et portraits | [LookSeeQuoi](site/lookseequoi/index.html) et [Les Zikos](site/les-zikos/index.html) |
-| Photos et vidéos | [En images](site/en-images/index.html) et [assets](site/assets/) |
-| Musique et interviews | [Les Sons](site/les-sons/index.html), [pistes et formes d’onde](site/assets/sons/sons.js) et [lecteur](site/assets/player.js) |
-| Formulaire de contact | [Page de contact](site/contact/index.html) et [envoi par Formspree](site/assets/reservation.js) |
-| Styles et couleurs | [site.css](site/assets/site.css) et [accent.js](site/assets/accent.js) |
+| Accueil, prochaine date et statistiques | [index.html](index.html) |
+| Concerts, archives et carte | [agenda/index.html](agenda/index.html) |
+| Groupe et portraits | [LookSeeQuoi](lookseequoi/index.html) et [Les Zikos](les-zikos/index.html) |
+| Photos et vidéos | [En images](en-images/index.html) et [assets](assets/) |
+| Musique et interviews | [Les Sons](les-sons/index.html), [pistes et formes d’onde](assets/sons/sons.js) et [lecteur](assets/player.js) |
+| Formulaire de contact | [Page de contact](contact/index.html) et [envoi par Formspree](assets/reservation.js) |
+| Styles et couleurs | [site.css](assets/site.css) et [accent.js](assets/accent.js) |
 
 Les menus et pieds de page sont présents dans plusieurs fichiers HTML. Lors d’un changement de navigation, contrôler les versions ordinateur et mobile, y compris la page d’erreur.
 
@@ -65,14 +65,14 @@ Depuis la racine du dépôt, lancer un serveur local avec Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ouvrir [le site local](http://127.0.0.1:8000/site/). L’ouverture directe des fichiers HTML depuis le disque peut empêcher le chargement de l’agenda. Le serveur Python permet de tester [le modèle de page 404](http://127.0.0.1:8000/site/404.html) mais ne traite pas les modèles Jekyll.
+Ouvrir [le site local](http://127.0.0.1:8000/). L’ouverture directe des fichiers HTML depuis le disque peut empêcher le chargement de l’agenda. La page d’erreur utilise le filtre Jekyll `relative_url`, disponible sur GitHub Pages.
 
 1. Vérifier les changements sur une branche de travail. Contrôler au clavier que « Aller au contenu » mène au début de l’Espace pro, puis que la touche Tab atteint « Demander une date ».
 2. Après validation, intégrer les modifications dans `main`. Suivre le déploiement dans [GitHub Actions](https://github.com/biselxyorick/lookseego-website/actions).
 3. Tester les pages modifiées sur GitHub Pages. Pour une erreur 404, ouvrir une URL inexistante à plusieurs niveaux et vérifier les boutons de retour vers l’accueil et l’agenda.
 
-### Page introuvable et changement de domaine
+### Domaine et anciens liens
 
-Le texte et la navigation de la page d’erreur se modifient dans [site/404.html](site/404.html). Conserver le préfixe `./` pour les chemins locaux de ce modèle. Lors de la publication, Jekyll utilise [404.html](404.html) à la racine pour adapter ces chemins au site, quelle que soit l’URL saisie.
+Le fichier [CNAME](CNAME) contient `www.lookseego.com`. Les deux adresses, avec et sans www, doivent pointer sur GitHub Pages. La messagerie reste configurée chez Infomaniak.
 
-Si le contenu de `site/` est un jour servi directement à la racine d’un domaine, adapter les chemins de la page d’erreur et la configuration de l’hébergement avant la mise en ligne. Contrôler également les anciennes adresses [l-agenda](site/l-agenda/index.html) et [contact-book](site/contact-book/index.html).
+Le modèle [404.html](404.html) utilise des chemins indépendants de la profondeur de l’adresse. Conserver les redirections [l-agenda](l-agenda/index.html) et [contact-book](contact-book/index.html), ainsi que les anciens liens de prévisualisation dans `site/`.

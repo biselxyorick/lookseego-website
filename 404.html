@@ -1,10 +1,107 @@
 ---
 layout: null
 ---
-{% comment %}
-  Sur une erreur 404, le navigateur conserve l’adresse demandée, quelle que soit sa profondeur.
-  Préfixer uniquement les chemins locaux du modèle, sans toucher aux ancres ni aux liens externes.
-{% endcomment %}
-{% capture page_erreur %}{% include_relative site/404.html %}{% endcapture %}
-{% capture chemin_site %}="{{ '/site/' | relative_url }}{% endcapture %}
-{{ page_erreur | replace: '="./', chemin_site }}
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Les liens déjà diffusés vers les fichiers de l'ancien dossier site restent utilisables.
+  const base = "{{ '/' | relative_url }}";
+  const legacyAssets = base + "site/assets/";
+  if (location.pathname.startsWith(legacyAssets)) {
+    location.replace(base + "assets/" + location.pathname.slice(legacyAssets.length) + location.search + location.hash);
+  }
+</script>
+<title>Fausse note · Page introuvable · LookSeeGo</title>
+<meta name="description" content="Fausse note : cette page n'existe pas (ou plus). Retourne à l'accueil de LookSeeGo, fanfare de rue du Valais, ou file voir l'agenda des concerts.">
+<meta property="og:title" content="Fausse note · LookSeeGo">
+<meta property="og:description" content="Cette page a fait une fausse note. Retourne à l'accueil de LookSeeGo, la fanfare de rue du Valais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script>try{var a=localStorage.getItem("lsg-accent");if(a)document.documentElement.setAttribute("data-accent",a)}catch(e){}</script>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<meta name="robots" content="noindex">
+<style>
+.nf { padding: clamp(64px, 10vw, 140px) 0; }
+.nf .big { font-size: clamp(5rem, 18vw, 13rem); font-weight: 900; line-height: .85; color: var(--noir); letter-spacing: -.03em; }
+.nf h1 { margin-top: 18px; font-size: clamp(1.75rem, 4vw, 3rem); }
+.nf p { margin-top: 16px; font-size: 1.125rem; max-width: 46ch; }
+.nf .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="{{ '/assets/logo.svg' | relative_url }}#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}">Accueil</a></li>
+        <li><a href="{{ '/lookseequoi/' | relative_url }}">LookSeeQuoi?</a></li>
+        <li><a href="{{ '/les-sons/' | relative_url }}">Les Sons</a></li>
+        <li><a href="{{ '/les-zikos/' | relative_url }}">Les Zikos</a></li>
+        <li><a href="{{ '/agenda/' | relative_url }}">L'agenda</a></li>
+        <li><a href="{{ '/en-images/' | relative_url }}">En images</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+        <li><a class="nav-pro" href="{{ '/festivals/' | relative_url }}">Espace pro</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Accueil</a></li>
+          <li><a href="{{ '/lookseequoi/' | relative_url }}">LookSeeQuoi?</a></li>
+          <li><a href="{{ '/les-sons/' | relative_url }}">Les Sons</a></li>
+          <li><a href="{{ '/les-zikos/' | relative_url }}">Les Zikos</a></li>
+          <li><a href="{{ '/agenda/' | relative_url }}">L'agenda</a></li>
+          <li><a href="{{ '/en-images/' | relative_url }}">En images</a></li>
+          <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+          <li><a class="nav-pro" href="{{ '/festivals/' | relative_url }}">Espace pro</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<main id="contenu" class="on-light" tabindex="-1">
+  <section class="nf">
+    <div class="wrap">
+      <p class="big" aria-hidden="true">404</p>
+      <h1><span class="marker">Fausse note</span></h1>
+      <p>Cette page n'existe pas (ou plus). Le site a fait peau neuve&nbsp;: tout est encore là, juste rangé autrement. Pas de panique, la LookSeeTeam te remet sur le bon tempo.</p>
+      <p class="ctas"><a class="btn btn-main" href="{{ '/' | relative_url }}">Retour à l'accueil</a><a class="btn btn-ghost" href="{{ '/agenda/' | relative_url }}">Voir l'agenda</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="{{ '/assets/logo.svg' | relative_url }}#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:info@lookseego.com">info@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="{{ '/assets/accent.js' | relative_url }}" defer></script>
+</body>
+</html>

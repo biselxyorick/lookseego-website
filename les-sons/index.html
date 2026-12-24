@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Sons · Écoute LookSeeGo, fanfare de rue du Valais</title>
+<meta name="description" content="Écoute LookSeeGo, fanfare de rue du Valais : l'EP « Street » (Africa, Guacamole, Skarona), l'interview sur Radio Chablais et notre passage dans Bella Musica sur la RTS.">
+<meta property="og:title" content="Les Sons de LookSeeGo · Une myrtille dans le buffet">
+<meta property="og:description" content="Trois compos maison de l'EP « Street », une interview radio et un passage télé. Ce n'est qu'une myrtille : le buffet entier, c'est en live.">
+<meta property="og:image" content="https://www.lookseego.com/assets/shooting/saxophonistes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicAlbum", "@id": "https://www.lookseego.com/les-sons/#street", "name": "Street", "url": "https://www.lookseego.com/les-sons/", "albumReleaseType": "https://schema.org/EPRelease", "albumProductionType": "https://schema.org/StudioAlbum", "datePublished": "2025", "inLanguage": "fr-CH", "numTracks": 3, "byArtist": {"@type": "MusicGroup", "@id": "https://www.lookseego.com/#lookseego", "name": "LookSeeGo", "url": "https://www.lookseego.com/"}, "track": [{"@type": "MusicRecording", "name": "Africa", "duration": "PT3M49S", "byArtist": {"@id": "https://www.lookseego.com/#lookseego"}, "audio": {"@type": "AudioObject", "contentUrl": "https://www.lookseego.com/assets/sons/africa.mp3", "encodingFormat": "audio/mpeg"}}, {"@type": "MusicRecording", "name": "Guacamole", "duration": "PT3M1S", "byArtist": {"@id": "https://www.lookseego.com/#lookseego"}, "audio": {"@type": "AudioObject", "contentUrl": "https://www.lookseego.com/assets/sons/guacamole.mp3", "encodingFormat": "audio/mpeg"}}, {"@type": "MusicRecording", "name": "Skarona", "duration": "PT4M20S", "byArtist": {"@id": "https://www.lookseego.com/#lookseego"}, "audio": {"@type": "AudioObject", "contentUrl": "https://www.lookseego.com/assets/sons/skarona.mp3", "encodingFormat": "audio/mpeg"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script>try{var a=localStorage.getItem("lsg-accent");if(a)document.documentElement.setAttribute("data-accent",a)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/player.css">
+<style>
+/* ---------- Page Les Sons ---------- */
+.so-hero { padding: clamp(48px, 8vw, 96px) 0 clamp(48px, 7vw, 80px); }
+.so-hero h1 { font-size: clamp(3rem, 10vw, 8rem); }
+.so-hero .lead { max-width: 46ch; }
+.so-intro { display: grid; grid-template-columns: minmax(0, 46ch) auto; justify-content: start; gap: clamp(16px, 3vw, 40px); align-items: end; }
+.berry { margin: 0; text-align: center; }
+.berry img { display: block; width: clamp(30px, 3vw, 40px); height: auto; margin: 0 auto; transform: rotate(-10deg); filter: drop-shadow(0 4px 3px rgba(0,0,0,.18)); }
+.berry figcaption { margin-top: 8px; font-size: .8125rem; font-style: italic; color: var(--gris); }
+@media (max-width: 640px) { .so-intro { grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .berry img { width: 28px; } .berry figcaption { font-size: .75rem; } }
+.so-dark { background: var(--noir-doux); color: #fff; padding: clamp(56px, 8vw, 104px) 0; }
+.so-block + .so-block { margin-top: clamp(64px, 9vw, 112px); }
+.so-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(24px, 5vw, 64px); align-items: end; margin-bottom: clamp(24px, 3.5vw, 40px); }
+.so-head .k { display: inline-block; background: var(--jaune); color: var(--noir); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .8125rem; padding: 3px 8px; margin-bottom: 14px; }
+.so-head h2 { color: #fff; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 900; line-height: .9; }
+.so-head h2 em { font-style: normal; color: var(--jaune); }
+.so-head p { color: #BFC3C1; font-size: 1.0625rem; line-height: 1.6; }
+.so-head p b { color: #fff; }
+@media (max-width: 760px) { .so-head { grid-template-columns: 1fr; } }
+/* Vidéo RTS : YouTube ne se charge qu'au clic */
+.so-dark .vid { position: relative; max-width: 880px; aspect-ratio: 16 / 9; background: var(--noir); box-shadow: 14px 14px 0 var(--jaune); }
+.vid button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+.vid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.25) contrast(1.05); transition: filter .3s; }
+.vid button:hover img { filter: none; }
+.vid .pl { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; transform: translate(-50%, -50%); background: var(--jaune); display: grid; place-items: center; transition: transform .2s; }
+.vid button:hover .pl { transform: translate(-50%, -50%) scale(1.08); }
+.vid .pl i { width: 0; height: 0; border-left: 26px solid var(--noir); border-top: 16px solid transparent; border-bottom: 16px solid transparent; margin-left: 6px; }
+.vid button:focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-note { margin-top: 30px; max-width: 880px; font-size: .875rem; color: #BFC3C1; }
+.vid-note a { color: #fff; }
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+        <li><a href="./" aria-current="page">Les Sons</a></li>
+        <li><a href="../les-zikos/">Les Zikos</a></li>
+        <li><a href="../agenda/">L'agenda</a></li>
+        <li><a href="../en-images/">En images</a></li>
+        <li><a href="../contact/">Contact</a></li>
+        <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="../">Accueil</a></li>
+          <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+          <li><a href="./" aria-current="page">Les Sons</a></li>
+          <li><a href="../les-zikos/">Les Zikos</a></li>
+          <li><a href="../agenda/">L'agenda</a></li>
+          <li><a href="../en-images/">En images</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<main id="contenu" class="on-light">
+
+  <section class="so-hero">
+    <div class="wrap">
+      <h1><span class="marker">Les Sons</span></h1>
+      <div class="so-intro">
+        <p class="lead">La LookSeeTeam mélange tellement de genres qu'avec l'aperçu ci-dessous, c'est un peu comme si tu goûtais une seule myrtille dans un buffet de mariage. Ça donne un aperçu, mais on a hâte d'aller taper dans le reste.</p>
+        <figure class="berry">
+          <img src="../assets/myrtille.png" alt="Une myrtille, seule" width="40" height="42">
+          <figcaption>Fig. 1&nbsp;: Une myrtille</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="so-dark" aria-label="Écouter LookSeeGo">
+    <div class="wrap">
+
+      <div class="so-block" aria-labelledby="t-street">
+        <div class="so-head">
+          <div><span class="k">EP · 2025</span><h2 id="t-street">Street</h2></div>
+          <p>Trois compos maison, enregistrées en studio. <b>À écouter fort</b>, idéalement en dansant.</p>
+        </div>
+        <div data-sons="compos" data-base="../assets/sons/"></div>
+      </div>
+
+      <div class="so-block" aria-labelledby="t-radio">
+        <div class="so-head">
+          <div><span class="k">Radio Chablais · 23.10.2025</span><h2 id="t-radio">Attends<br><em>j't'explique</em></h2></div>
+          <p>On a tenté d'expliquer sur les ondes de Radio Chablais ce que c'est réellement, un street band. Moins de cuivres, plus de blabla&nbsp;: <b>deux parties</b> pour tout comprendre (ou presque).</p>
+        </div>
+        <div data-sons="radio" data-base="../assets/sons/"></div>
+      </div>
+
+      <div class="so-block" aria-labelledby="t-rts">
+        <div class="so-head">
+          <div><span class="k">RTS · Bella Musica</span><h2 id="t-rts">Vu à<br><em>la télé</em></h2></div>
+          <p>On est passés dans <b>Bella Musica</b>, l'émission musicale de la RTS. Pas besoin de chercher dans toute l'émission&nbsp;: la vidéo démarre pile à notre passage.</p>
+        </div>
+        <div class="vid" id="vid-rts">
+          <button type="button" aria-label="Lire notre passage dans Bella Musica sur la RTS (vidéo YouTube)">
+            <img src="../assets/shooting/groupe-arches-petit.jpg" alt="" loading="lazy">
+            <span class="pl"><i></i></span>
+          </button>
+        </div>
+        <p class="vid-note">La vidéo se charge depuis YouTube (mode sans cookies) seulement quand tu cliques. Ou regarde-la <a href="https://www.youtube.com/watch?v=p08k3BrdD-o&amp;t=2349s" rel="noopener">directement sur YouTube</a>.</p>
+      </div>
+
+      <a class="to-top" href="#haut" style="margin-top: 40px;"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
+    </div>
+  </section>
+
+  <section class="band-yellow" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">Le reste du buffet, c'est en live.</h2>
+      <p class="lead">Les compos, les reprises, les impros&nbsp;: tout ça se goûte dans la rue ou sur scène.</p>
+      <p style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 12px;"><a class="btn btn-main" href="../contact/">Booke la LookSeeTeam</a><a class="btn btn-ghost" href="../festivals/">Voir l'Espace pro</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:info@lookseego.com">info@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="../assets/sons/sons.js"></script>
+<script src="../assets/player.js"></script>
+<script>
+/* Vidéo RTS (Bella Musica) : YouTube ne se charge qu'au clic, à partir de 39:09 */
+(function () {
+  var vid = document.getElementById("vid-rts");
+  if (!vid) return;
+  vid.querySelector("button").addEventListener("click", function () {
+    if (window.LSG_PLAYER) window.LSG_PLAYER.pause();
+    vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/p08k3BrdD-o?start=2349&autoplay=1&rel=0" title="LookSeeGo dans Bella Musica (RTS)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+})();
+</script>
+<script src="../assets/accent.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact et booking · LookSeeGo, fanfare de rue du Valais</title>
+<meta name="description" content="Envie de LookSeeFun ? Écris à LookSeeGo, fanfare de rue du Valais : e-mail, téléphone ou formulaire pour proposer une date à la LookSeeTeam.">
+<meta property="og:title" content="Écris à la LookSeeTeam · Contact LookSeeGo">
+<meta property="og:description" content="Un mot, une question, une date à proposer ? Écris à la LookSeeTeam, la fanfare de rue du Valais.">
+<meta property="og:image" content="https://www.lookseego.com/assets/shooting/groupe-hangar.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "@id": "https://www.lookseego.com/contact/#page", "url": "https://www.lookseego.com/contact/", "name": "Contact et booking · LookSeeGo", "description": "Contacter LookSeeGo, fanfare de rue du Valais : e-mail, téléphone et formulaire pour proposer une date.", "inLanguage": "fr-CH", "mainEntity": {"@type": "MusicGroup", "@id": "https://www.lookseego.com/#lookseego", "name": "LookSeeGo", "url": "https://www.lookseego.com/", "email": "info@lookseego.com", "telephone": ["+41797886433", "+41794500449"], "contactPoint": {"@type": "ContactPoint", "contactType": "general", "email": "info@lookseego.com", "telephone": ["+41797886433", "+41794500449"], "availableLanguage": ["fr"], "areaServed": ["Valais", "Vaud", "Suisse romande"]}, "sameAs": ["https://www.instagram.com/lookseego/", "https://www.facebook.com/LookSeeGoo"]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script>try{var a=localStorage.getItem("lsg-accent");if(a)document.documentElement.setAttribute("data-accent",a)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---------- Page contact ---------- */
+.ct-hero { padding: clamp(48px, 8vw, 96px) 0 0; }
+.ct-hero .kicker { display: inline-block; background: var(--noir); color: var(--jaune); font-weight: 700; padding: 4px 10px; margin-bottom: 18px; }
+.ct-hero h1 { font-size: clamp(2.1rem, 9.4vw, 7rem); }
+
+.ct-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; padding-top: clamp(40px, 6vw, 72px); }
+@media (max-width: 860px) { .ct-grid { grid-template-columns: 1fr; } }
+
+/* Coordonnées */
+.direct { background: var(--noir); color: #fff; padding: clamp(24px, 4vw, 36px); box-shadow: 10px 10px 0 var(--jaune); }
+.direct h2 { color: var(--jaune); font-size: 1.125rem; letter-spacing: .04em; margin-bottom: 18px; }
+.direct ul { display: grid; gap: 4px; }
+.direct a { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; padding: 12px 0; border-top: 1px solid var(--trait-sombre); font-weight: 700; font-size: clamp(1.125rem, 2.2vw, 1.375rem); word-break: break-word; }
+.direct li:first-child a { border-top: 0; }
+.direct a svg { width: 26px; height: 26px; flex: none; fill: var(--jaune); }
+.direct a:hover span { background: var(--jaune); color: var(--noir); }
+.direct .soc { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.direct .soc a { border: 2px solid #fff; padding: 8px 14px; font-size: 1rem; font-weight: 600; }
+.direct .soc a:hover { background: var(--jaune); border-color: var(--jaune); color: var(--noir); }
+.side-note { margin-top: 32px; font-size: 1.0625rem; }
+.side-note a { color: var(--noir); font-weight: 700; text-decoration-color: var(--jaune); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.side-note a:hover { background: var(--jaune); }
+
+/* Formulaire */
+.form-head { border-bottom: 3px solid var(--noir); padding-bottom: 14px; margin-bottom: 24px; }
+.form-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+.form-head p { color: var(--gris); margin-top: 6px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.fields .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+.field label { display: block; font-weight: 700; color: var(--noir); margin-bottom: 6px; font-size: .9688rem; }
+.field label .req { color: var(--noir); background: var(--jaune); padding: 0 4px; margin-left: 4px; font-size: .8125rem; }
+.field input, .field textarea { width: 100%; min-width: 0; font: inherit; font-size: 1.0625rem; color: var(--noir); background: #fff; border: 2px solid var(--noir); border-radius: 0; padding: 12px 14px; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--jaune); }
+.field input:user-invalid, .field textarea:user-invalid { border-color: #B3261E; }
+#demande fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+#reservation, .field { min-width: 0; }
+#reservation button { font-family: inherit; cursor: pointer; }
+#reservation button:disabled { cursor: wait; opacity: .75; }
+.form-info { overflow-wrap: anywhere; margin: 18px 0; font-size: .9375rem; }
+.form-info a, .reponse a { color: var(--noir); text-underline-offset: .15em; }
+.reponse { padding: 20px 22px; background: var(--jaune); color: var(--noir); overflow-wrap: anywhere; }
+.reponse:focus { outline: 3px solid var(--noir); outline-offset: 4px; }
+.reponse h3, .reponse b { display: block; font-size: 1.25rem; margin-bottom: 6px; }
+.reponse .btn { margin-top: 16px; }
+.reponse.erreur { margin-top: 20px; background: #fff3f1; border-left: 5px solid #B3261E; }
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+        <li><a href="../les-sons/">Les Sons</a></li>
+        <li><a href="../les-zikos/">Les Zikos</a></li>
+        <li><a href="../agenda/">L'agenda</a></li>
+        <li><a href="../en-images/">En images</a></li>
+        <li><a href="./" aria-current="page">Contact</a></li>
+        <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="../">Accueil</a></li>
+          <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+          <li><a href="../les-sons/">Les Sons</a></li>
+          <li><a href="../les-zikos/">Les Zikos</a></li>
+          <li><a href="../agenda/">L'agenda</a></li>
+          <li><a href="../en-images/">En images</a></li>
+          <li><a href="./" aria-current="page">Contact</a></li>
+          <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<main id="contenu" class="on-light">
+
+  <section class="ct-hero">
+    <div class="wrap">
+      <span class="kicker">Tu veux du LookSeeFun&nbsp;?</span>
+      <h1><span class="marker">Écris-nous</span></h1>
+    </div>
+  </section>
+
+  <section class="wrap ct-grid">
+    <div>
+      <div class="direct">
+        <h2>En direct</h2>
+        <ul>
+          <li><a href="mailto:info@lookseego.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg><span>info@lookseego.com</span></a></li>
+          <li><a href="tel:+41797886433"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+41 79 788 64 33</span></a></li>
+          <li><a href="tel:+41794500449"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+41 79 450 04 49</span></a></li>
+        </ul>
+        <div class="soc">
+          <a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a>
+        </div>
+      </div>
+      <p class="side-note">Tu organises un festival ou une fête&nbsp;? Formules, tarifs et fiche technique t'attendent dans <a href="../festivals/">l'Espace&nbsp;pro</a>.</p>
+    </div>
+
+    <div id="reservation" tabindex="-1">
+      <div class="form-head">
+        <h2 id="titre-demande">Une date à nous proposer&nbsp;?</h2>
+        <p>Dis-nous où et quand tu aimerais nous faire jouer. On te répondra par e-mail pour les disponibilités et le tarif.</p>
+      </div>
+      <form id="demande" aria-labelledby="titre-demande" method="post" action="https://formspree.io/f/mwlbbyog">
+        <input type="hidden" name="subject" value="LookSeeGo – Demande de concert">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <fieldset>
+          <legend class="sr-only">Coordonnées et détails de la manifestation</legend>
+          <div class="fields">
+            <div class="field"><label for="f-nom">Nom<span class="req" aria-hidden="true">*</span></label><input id="f-nom" maxlength="100" name="Nom" autocomplete="family-name" required></div>
+            <div class="field"><label for="f-prenom">Prénom<span class="req" aria-hidden="true">*</span></label><input id="f-prenom" maxlength="100" name="Prénom" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" maxlength="40" name="Téléphone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="f-mail">E-mail<span class="req" aria-hidden="true">*</span></label><input id="f-mail" maxlength="254" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-date">Date<span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Date" type="date" required></div>
+            <div class="field"><label for="f-heures">Horaires prévus</label><input id="f-heures" maxlength="150" name="Horaires prévus" placeholder="Ex. 18h–20h, 2 passages"></div>
+            <div class="field full"><label for="f-lieu">Lieu de la manifestation<span class="req" aria-hidden="true">*</span></label><input id="f-lieu" maxlength="200" name="Lieu" placeholder="Ville, salle, festival…" required></div>
+            <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" maxlength="180" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
+            <div class="field full"><label for="f-msg">Ton message</label><textarea id="f-msg" name="Message" maxlength="4000" placeholder="Raconte-nous tout&nbsp;: public attendu, durée, ambiance, questions…"></textarea></div>
+          </div>
+          <p class="form-info"><span aria-hidden="true">*</span> Champs obligatoires. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a> enregistre ta demande et la transmet à LookSeeGo pour qu’on puisse te répondre. Tu peux aussi nous écrire directement à <a href="mailto:info@lookseego.com">info@lookseego.com</a>.</p>
+          <div class="form-foot">
+            <button class="btn btn-main" type="submit">Envoyer ma demande</button>
+            <span id="etat-envoi" role="status" class="sr-only"></span>
+          </div>
+        </fieldset>
+        <div id="echec-envoi" role="alert" class="reponse erreur" tabindex="-1" hidden>
+          <b id="motif-echec">On n’a pas pu confirmer l’envoi.</b>
+          Tes informations sont toujours dans le formulaire. En cas de doute, écris-nous à <a href="mailto:info@lookseego.com">info@lookseego.com</a>.
+        </div>
+      </form>
+      <div id="envoi-confirme" class="reponse" tabindex="-1" hidden>
+        <h3>Merci pour ta demande&nbsp;!</h3>
+        <p>Ta demande a été transmise. La date sera réservée une fois que nous te l’aurons confirmée.</p>
+        <button class="btn btn-ghost" type="button" id="nouvelle-demande">Proposer une autre date</button>
+      </div>
+      <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:info@lookseego.com">info@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="../assets/reservation.js?v=formspree1" defer></script>
+<script src="../assets/accent.js" defer></script>
+</body>
+</html>
