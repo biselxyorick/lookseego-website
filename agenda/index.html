@@ -109,6 +109,7 @@
 .pop li.u b { background: var(--jaune); padding: 0 4px; }
 .map-hint { position: absolute; left: 12px; bottom: 12px; z-index: 500; background: rgba(0,0,0,.8); color: #fff; font-size: .875rem; padding: 6px 10px; pointer-events: none; transition: opacity .3s; }
 .map-hint.off { opacity: 0; }
+@media (hover: none), (max-width: 600px) { .map-hint { display: none; } }
 .empty { margin-top: 28px; font-size: 1.125rem; }
 .empty a { font-weight: 700; color: var(--noir); }
 </style>
@@ -183,6 +184,7 @@
   <section class="block" aria-labelledby="t-carte">
     <div class="wrap">
       <div class="block-head"><h2 id="t-carte">La carte des concerts</h2><p id="carte-resume">Tous les lieux où la LookSeeTeam a déjà fait du bruit</p></div>
+      <p id="carte-message" role="status" hidden>Le fond de carte est indisponible. Les points restent cliquables pour consulter les concerts.</p>
       <div class="map-wrap">
         <div id="carte" role="region" aria-label="Carte des lieux où LookSeeGo a joué"></div>
         <p class="map-hint" id="carte-aide">Clique sur la carte, puis zoome avec la molette</p>
@@ -353,10 +355,14 @@
       (groups[p.name] = groups[p.name] || { p: p, items: [] }).items.push(e);
     });
     var map = L.map("carte", { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5nmj_1_def1d9c77205f856d053a164", {
+    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+    tiles.on("load", function () {
+      var loaded = tiles.getContainer().querySelector(".leaflet-tile-loaded");
+      document.getElementById("carte-message").hidden = !!loaded;
+    });
     var bounds = [], nPlaces = 0, nPlayed = 0, dots = [], rings = [];
     function acc() { return getComputedStyle(document.documentElement).getPropertyValue("--jaune").trim() || "#FFCC00"; }
     document.addEventListener("lsg:accent", function () {   // couleur d'accent changée : on repeint les points
